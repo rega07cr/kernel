@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kernel Ecosystem | Redefining Human Interface</title>
+    <style>
+        :root {
+            --bg: #050505;
+            --card-bg: #111;
+            --accent: #00d4ff;
+            --text: #ffffff;
+            --text-secondary: #aaa;
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(5, 5, 5, 0.9);
+            backdrop-filter: blur(15px);
+            z-index: 1000;
+            box-sizing: border-box;
+            border-bottom: 1px solid #222;
+        }
+
+        .logo { font-weight: 900; letter-spacing: 3px; font-size: 1.2rem; cursor: pointer; color: var(--accent); }
+        .back-link { display: none; color: var(--accent); text-decoration: none; cursor: pointer; font-weight: bold; }
+
+        .hero {
+            height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            background: radial-gradient(circle at center, #111 0%, #050505 100%);
+        }
+
+        .hero h1 {
+            font-size: clamp(3.5rem, 10vw, 7rem);
+            margin: 0;
+            line-height: 1.1;
+            background: linear-gradient(to bottom, #fff 40%, var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p { color: var(--text-secondary); max-width: 700px; font-size: 1.3rem; margin-top: 30px; }
+
+        .section-title {
+            text-align: center;
+            padding: 80px 20px 40px;
+        }
+
+        .section-title h2 { font-size: 2.5rem; margin-bottom: 10px; }
+        .section-title p { color: var(--text-secondary); }
+
+        .grid-container {
+            max-width: 1200px;
+            margin: 0 auto 100px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            padding: 0 20px;
+        }
+
+        .product-card {
+            background: var(--card-bg);
+            border-radius: 40px;
+            overflow: hidden;
+            border: 1px solid #222;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-15px);
+            border-color: var(--accent);
+            box-shadow: 0 30px 60px rgba(0, 212, 255, 0.15);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .card-info { padding: 30px; }
+        .card-info h3 { margin: 0; font-size: 1.8rem; color: var(--accent); }
+        .card-info .tagline { color: #fff; font-weight: bold; display: block; margin: 10px 0; }
+        .card-info p { color: var(--text-secondary); font-size: 0.95rem; }
+
+        .about-section {
+            max-width: 900px;
+            margin: 100px auto;
+            padding: 60px 20px;
+            text-align: center;
+            border-top: 1px solid #222;
+        }
+
+        .about-section h2 { font-size: 2.5rem; color: #fff; }
+        .about-section p { font-size: 1.1rem; color: var(--text-secondary); line-height: 1.8; }
+
+        #specs-view {
+            display: none;
+            min-height: 100vh;
+            padding: 150px 20px 100px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .specs-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+        .specs-image img { width: 100%; border-radius: 50px; border: 1px solid #333; }
+        .specs-content h2 { font-size: 3.5rem; margin: 0; color: var(--accent); }
+        .specs-content .long-desc { margin: 30px 0; color: var(--text-secondary); font-size: 1.1rem; }
+        .price-tag { font-size: 2.5rem; margin: 30px 0; font-weight: 900; }
+        .tech-table { width: 100%; border-collapse: collapse; margin-bottom: 40px; }
+        .tech-table td { padding: 20px 0; border-bottom: 1px solid #222; }
+        .tech-table td:last-child { text-align: right; color: var(--accent); font-weight: bold; }
+        .buy-button { background: var(--accent); color: #000; border: none; padding: 25px; border-radius: 20px; font-size: 1.2rem; font-weight: 800; width: 100%; cursor: pointer; transition: var(--transition); }
+        .buy-button:hover { transform: scale(1.05); filter: brightness(1.2); }
+
+        footer { padding: 60px 20px; text-align: center; border-top: 1px solid #222; color: #444; font-size: 0.8rem; letter-spacing: 2px; }
+
+        @media (max-width: 900px) {
+            .specs-layout { grid-template-columns: 1fr; gap: 40px; }
+            .hero h1 { font-size: 3rem; }
+            nav { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo" onclick="showHome()">KERNEL.</div>
+        <div class="back-link" id="backLink" onclick="showHome()">← ESPLORA ALTRI PRODOTTI</div>
+    </nav>
+
+    <div id="home-view">
+        <section class="hero">
+            <h1>Beyond Hardware.</h1>
+            <p>Siamo all'alba di una nuova era. Kernel progetta strumenti che non sono solo accessori, ma estensioni della volontà umana. Benvenuti nel futuro della sinergia tecnologica.</p>
+        </section>
+
+        <section class="section-title">
+            <h2>The Core Collection</h2>
+            <p>Seleziona un'unità per approfondire l'architettura tecnica.</p>
+        </section>
+
+        <div class="grid-container">
+            <div class="product-card" onclick="openProduct('Kernel Core V1', 'L\'orologio che legge i tuoi intenti. Dotato di un sensore neurale a 64 canali, il Core V1 non monitora solo la tua salute, ma predice le tue interazioni con la domotica e i dispositivi gaming prima ancora che tu muova un dito.', '€499,00', 'kern.jpg', ['Sensore', 'Neural-Sync Gen 4', 'Materiale', 'Titanio Aerospaziale', 'Display', 'Micro-LED 2000 nits', 'Autonomia', '14 giorni'], 'Unità indossabile ad alta precisione con feedback aptico molecolare.')">
+                <img src="kern.jpg" alt="Kernel Core">
+                <div class="card-info">
+                    <h3>Kernel Core</h3>
+                    <span class="tagline">Neural Wearable</span>
+                    <p>La rivoluzione al polso. Sincronizzazione biometrica totale e controllo neurale passivo.</p>
+                </div>
+            </div>
+
+            <div class="product-card" onclick="openProduct('Kernel Pad', 'L\'estensione definitiva per il gaming competitivo. Il Kernel Pad utilizza la tecnologia Quantum-Sync per una latenza vicina allo zero assoluto. I trigger a induzione magnetica offrono una resistenza dinamica mai provata prima.', '€149,00', 'kern2.jpg', ['Connessione', 'Quantum-Link 0.1ms', 'Trigger', 'Induzione Magnetica', 'Grip', 'Polimero Auto-adattivo', 'Peso', '280g bilanciato'], 'Il controller che definisce nuovi standard per il gaming professionale.')">
+                <img src="kern2.jpg" alt="Kernel Pad">
+                <div class="card-info">
+                    <h3>Kernel Pad</h3>
+                    <span class="tagline">Hyper-Tactile Controller</span>
+                    <p>Precisione millimetrica. Progettato per chi non accetta compromessi sulla velocità.</p>
+                </div>
+            </div>
+
+            <div class="product-card" onclick="openProduct('Kernel Vision', 'Più di un semplice obiettivo. Kernel Vision è un sistema ottico intelligente capace di elaborare 8 trilioni di operazioni al secondo per correggere la luce in tempo reale e proiettare dati AR direttamente sulla lente fisica.', '€299,00', 'kern1.jpg', ['Ottica', 'Z-Optics AI Coated', 'Risoluzione', '8K Nativo', 'Focus', 'Predictive Eye-Tracking', 'Mount', 'Universal Kernel'], 'L\'ottica intelligente che vede oltre lo spettro visibile.')">
+                <img src="kern1.jpg" alt="Kernel Vision">
+                <div class="card-info">
+                    <h3>Kernel Vision</h3>
+                    <span class="tagline">Augmented Optics</span>
+                    <p>Vedere l'invisibile. Obiettivo adattivo con processore di immagine dedicato.</p>
+                </div>
+            </div>
+        </div>
+
+        <section class="about-section">
+            <h2>Nessuna Barriera.</h2>
+            <p>In Kernel, crediamo che la tecnologia debba scomparire. I nostri prodotti sono progettati per integrarsi perfettamente nel tuo workflow e nella tua vita, eliminando l'attrito tra il pensiero e l'azione. Ogni linea, ogni sensore e ogni pixel è stato forgiato con un unico obiettivo: potenziare l'individuo.</p>
+        </section>
+    </div>
+
+    <div id="specs-view">
+        <div class="specs-layout">
+            <div class="specs-image">
+                <img id="mainImg" src="" alt="Prodotto">
+            </div>
+            <div class="specs-content">
+                <h2 id="pTitle">Nome Prodotto</h2>
+                <p id="pLongDesc" class="long-desc">Descrizione...</p>
+                <div class="price-tag" id="pPrice">€0,00</div>
+                <table class="tech-table" id="pTable"></table>
+                <button class="buy-button" onclick="alert('Ordine inoltrato al Kernel Central Store.')">PRE-ORDINA ORA</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2026 KERNEL ECOSYSTEM. ALL RIGHTS RESERVED. DESIGNED FOR THE FUTURE.
+    </footer>
+
+    <script>
+        function openProduct(name, longDesc, price, img, specs, shortDesc) {
+            document.getElementById('home-view').style.display = 'none';
+            document.getElementById('specs-view').style.display = 'block';
+            document.getElementById('backLink').style.display = 'block';
+            document.getElementById('pTitle').innerText = name;
+            document.getElementById('pLongDesc').innerText = longDesc;
+            document.getElementById('pPrice').innerText = price;
+            document.getElementById('mainImg').src = img;
+
+            const table = document.getElementById('pTable');
+            table.innerHTML = "";
+            for(let i=0; i<specs.length; i+=2) {
+                const row = table.insertRow();
+                row.insertCell(0).innerText = specs[i];
+                row.insertCell(1).innerText = specs[i+1];
+            }
+            window.scrollTo(0,0);
+        }
+
+        function showHome() {
+            document.getElementById('home-view').style.display = 'block';
+            document.getElementById('specs-view').style.display = 'none';
+            document.getElementById('backLink').style.display = 'none';
+            window.scrollTo(0,0);
+        }
+    </script>
+</body>
+</html>
